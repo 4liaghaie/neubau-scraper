@@ -1,0 +1,11 @@
+﻿version: "3.9"
+services:
+  nbp-scraper:
+    build: .
+    container_name: nbp-scraper
+    volumes:
+      - ./output:/app/output
+    environment:
+      - NBP_OUT_DIR=output
+      - NBP_STATE_DB=output/state.db
+    command: ["incremental", "--out-dir", "output", "--mode", "sale", "--mode", "rent"]
